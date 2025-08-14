@@ -1,0 +1,177 @@
+TYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDE | Nossos Serviços de Regularização</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Confiança e Elegância (Azul, Dourado, Cinza) -->
+    <!-- Application Structure Plan: A aplicação foi estruturada como um catálogo de serviços interativo. Em vez de uma tabela estática, optei por um layout de cartões em grade. Cada cartão representa um serviço e funciona como um acordeão (accordion). O usuário vê as informações principais (nome e preço) e pode clicar para expandir e ver a descrição detalhada. Essa estrutura foi escolhida por ser mais visualmente atraente, mobile-friendly e por permitir que o usuário foque apenas nos serviços de seu interesse, melhorando a usabilidade e a clareza da informação. -->
+    <!-- Visualization & Content Choices: 
+        - Tabela de Preços -> (Organizar/Informar) -> Cartões Interativos (Acordeão). Interação: Clique para expandir/recolher. Justificativa: Mais moderno e engajador que uma tabela, permite focar em um serviço por vez. Método: HTML/Tailwind para estrutura, JS para a funcionalidade do acordeão.
+        - Ícones -> (Informar) -> Caracteres Unicode. Interação: Nenhuma, apenas visual. Justificativa: Leves, rápidos e não requerem imagens ou SVG, alinhados aos requisitos. Método: HTML.
+        - Chamada para Ação -> (Engajar) -> Botão destacado. Interação: Clique (simulado). Justificativa: Direciona o usuário para o próximo passo de forma clara. Método: HTML/Tailwind.
+        - Biblioteca: Apenas JavaScript puro para a interação, pois não há dados complexos que exijam bibliotecas de gráficos. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7f6;
+        }
+        h1, h2, h3, .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .cde-main-color { color: #1A237E; }
+        .cde-main-bg { background-color: #1A237E; }
+        .cde-accent-color { color: #FFC107; }
+        .cde-accent-bg { background-color: #FFC107; }
+        
+        .service-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .service-card.active .service-card-content {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .service-card-header .arrow {
+            transition: transform 0.3s ease;
+        }
+        .service-card.active .arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="text-4xl font-montserrat font-bold cde-main-color tracking-tighter">CDE</div>
+                <div class="w-1 h-8 cde-accent-bg"></div>
+                <div class="text-sm text-gray-500 leading-tight">Serviços<br>Imobiliários</div>
+            </div>
+            <a href="#contato" class="hidden sm:inline-block cde-main-bg text-white font-bold py-2 px-5 rounded-lg hover:bg-opacity-90 transition-colors">
+                Entre em Contato
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <section id="intro" class="text-center mb-12 md:mb-16">
+             <h1 class="text-3xl md:text-5xl font-bold cde-main-color mb-4">Nossos Serviços de Regularização</h1>
+             <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                Oferecemos soluções completas para garantir a segurança jurídica e a valorização do seu patrimônio. Explore nossos serviços abaixo e descubra como podemos ajudar você a ter total tranquilidade com seu imóvel. Clique em um serviço para ver mais detalhes.
+             </p>
+        </section>
+
+        <section id="services">
+            <div class="space-y-6">
+                
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="service-card-header cursor-pointer p-6 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4">📄</span>
+                            <div>
+                                <h3 class="text-xl font-bold cde-main-color">Mudança de Titularidade Imobiliária</h3>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold cde-main-color">R$ 1.500,00</p>
+                            <span class="arrow text-2xl cde-accent-color">▼</span>
+                        </div>
+                    </div>
+                    <div class="service-card-content px-6">
+                        <p class="text-gray-600 border-t pt-4">Processo de transferência da propriedade de um imóvel para o nome do novo dono, garantindo a atualização da documentação e a segurança jurídica para o comprador.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="service-card-header cursor-pointer p-6 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4">🏗️</span>
+                            <div>
+                                <h3 class="text-xl font-bold cde-main-color">Averbação da Construção na Matrícula</h3>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold cde-main-color">R$ 4.000,00</p>
+                            <span class="arrow text-2xl cde-accent-color">▼</span>
+                        </div>
+                    </div>
+                    <div class="service-card-content px-6">
+                        <p class="text-gray-600 border-t pt-4">Registro oficial de novas construções, reformas ou ampliações na matrícula do imóvel. Este passo é essencial para que a propriedade reflita a realidade física e para futuras negociações.</p>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="service-card-header cursor-pointer p-6 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4">✅</span>
+                            <div>
+                                <h3 class="text-xl font-bold cde-main-color">Regularização de Imóvel (Rural e Urbano)</h3>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold cde-main-color">R$ 6.000,00</p>
+                             <span class="arrow text-2xl cde-accent-color">▼</span>
+                        </div>
+                    </div>
+                    <div class="service-card-content px-6">
+                        <p class="text-gray-600 border-t pt-4">Processo completo para adequar toda a documentação do imóvel, seja ele rural ou urbano, junto aos órgãos e cartórios competentes, resolvendo pendências e garantindo sua total conformidade com a lei.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contato" class="text-center mt-16 md:mt-24 p-8 md:p-12 cde-main-bg rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">Pronto para Regularizar seu Imóvel?</h2>
+            <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto">Nossa equipe de especialistas está pronta para tirar suas dúvidas e iniciar o processo. Entre em contato conosco e dê o primeiro passo para a tranquilidade.</p>
+            <button class="cde-accent-bg text-gray-900 font-bold text-xl py-4 px-10 rounded-lg hover:bg-yellow-400 transition-colors shadow-lg">
+                Fale com um Especialista
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 mt-8 border-t border-gray-200">
+        <p class="text-gray-500">&copy; 2025 CDE Serviços Imobiliários. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            serviceCards.forEach(card => {
+                const header = card.querySelector('.service-card-header');
+                header.addEventListener('click', () => {
+                    // Fecha todos os outros cartões abertos
+                    serviceCards.forEach(otherCard => {
+                        if (otherCard !== card && otherCard.classList.contains('active')) {
+                            otherCard.classList.remove('active');
+                            const content = otherCard.querySelector('.service-card-content');
+                            content.style.maxHeight = '0px';
+                        }
+                    });
+
+                    // Abre ou fecha o cartão clicado
+                    card.classList.toggle('active');
+                    const content = card.querySelector('.service-card-content');
+                    if (card.classList.contains('active')) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    } else {
+                        content.style.maxHeight = '0px';
+                    }
+                });
+            });
